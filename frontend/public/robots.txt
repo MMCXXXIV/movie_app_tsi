@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Disallow: /watchlist
+Disallow: /favorites
+Disallow: /history
+
+Sitemap: http://localhost:5173/sitemap.xml
