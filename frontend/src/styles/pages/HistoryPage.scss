@@ -1,0 +1,151 @@
+.history-page {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 24px;
+
+    &__header {
+        margin-bottom: 28px;
+    }
+
+    &__title {
+        color: #f1f3f5;
+        font-size: clamp(1.6rem, 3vw, 2.2rem);
+    }
+
+    &__subtitle {
+        margin-top: 6px;
+        color: #a0a8b5;
+        font-size: 0.95rem;
+    }
+
+    &__status {
+        color: #a0a8b5;
+    }
+
+    &__grid {
+        width: 100%;
+    }
+
+    &__empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 260px;
+        padding: 32px 16px;
+        text-align: center;
+        background: #1b2029;
+        border: 1px solid #303744;
+        border-radius: 12px;
+        color: #f1f3f5;
+
+        p {
+            color: #a0a8b5;
+            margin-top: 8px;
+        }
+    }
+
+    &__explore {
+        display: inline-block;
+        margin-top: 16px;
+        color: #74a9ff;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}
+
+.history-card {
+    min-width: 0;
+    height: 100%;
+    padding: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: #1b2029;
+    border: 1px solid #303744;
+    border-radius: 10px;
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease;
+
+    &:hover {
+        transform: translateY(-3px);
+        border-color: #68758a;
+    }
+
+    &__link {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        color: inherit;
+        text-decoration: none;
+    }
+
+    &__image {
+        display: block;
+        width: 100%;
+        aspect-ratio: 2 / 3;
+        object-fit: cover;
+        border-radius: 7px;
+        background: #252c37;
+    }
+
+    &__title {
+        margin-top: 10px;
+        min-height: 2.8em;
+        overflow: hidden;
+        color: #f1f3f5;
+        font-size: 0.95rem;
+        line-height: 1.4;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+    }
+
+    &__date {
+        margin-top: auto;
+        padding-top: 10px;
+        min-height: 3em;
+        color: #a0a8b5;
+        font-size: 0.75rem;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 700px) {
+    .history-page {
+        padding: 16px 12px;
+
+        &__header {
+            margin-bottom: 20px;
+        }
+    }
+
+    .history-card {
+        padding: 7px;
+
+        &__title {
+            font-size: 0.85rem;
+        }
+
+        &__date {
+            font-size: 0.7rem;
+        }
+    }
+}
+
+@media (max-width: 360px) {
+    .history-page {
+        padding: 12px 8px;
+    }
+
+    .history-card {
+        padding: 5px;
+    }
+}

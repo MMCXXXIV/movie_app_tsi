@@ -8,6 +8,7 @@ import {
 import type { UserMovieEntry } from "../types/watchlist";
 import { imageURL } from "../utils/image";
 import fallback from "../assets/fallback.png";
+import "../styles/pages/FavoritesPage.scss";
 
 const FavoritesPage = () => {
   const [favorites, setFavorites] = useState<UserMovieEntry[]>([]);
@@ -15,18 +16,26 @@ const FavoritesPage = () => {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    let active = true;
+
     async function fetchFavorites() {
       try {
         const response = await getFavorites();
-        setFavorites(response);
+        if (active) setFavorites(response);
       } catch {
-        setError("Could not load favorites. Please try again.");
+        if (active) {
+          setError("Could not load favorites. Please try again.");
+        }
       } finally {
-        setLoading(false);
+        if (active) setLoading(false);
       }
     }
 
     void fetchFavorites();
+
+    return () => {
+      active = false;
+    };
   }, []);
 
   async function handleRemove(entryId: number) {
@@ -40,13 +49,26 @@ const FavoritesPage = () => {
     }
   }
 
-  if (loading) return <Text>Loading favorites...</Text>;
+  if (loading) {
+    return (
+      <main className="favorites-page">
+        <Text className="favorites-page__status">Loading favorites...</Text>
+      </main>
+    );
+  }
 
   return (
-    <div>
-      <Title order={1} mb="md">
-        Favorites
-      </Title>
+    <main className="favorites-page">
+      <header className="favorites-page__header">
+        <div>
+          <Title order={1} className="favorites-page__title">
+            Favorites
+          </Title>
+          <Text className="favorites-page__subtitle">
+            Your favorite movies in one place.
+          </Text>
+        </div>
+      </header>
 
       {error && (
         <Alert color="red" mb="md">
@@ -55,39 +77,55 @@ const FavoritesPage = () => {
       )}
 
       {favorites.length === 0 ? (
-        <Text>You haven't added any favorites yet.</Text>
+        <div className="favorites-page__empty">
+          <Title order={3}>No favorites yet</Title>
+          <Text>You haven't added any favorite movies yet.</Text>
+          <Button component={Link} to="/" mt="md">
+            Explore movies
+          </Button>
+        </div>
       ) : (
-        <SimpleGrid cols={{ base: 2, sm: 3, md: 4, lg: 5 }} spacing="md">
+        <SimpleGrid
+          className="favorites-page__grid"
+          cols={{ base: 2, xs: 2, sm: 3, md: 4, lg: 5, xl: 6 }}
+          spacing="md"
+          verticalSpacing="lg"
+        >
           {favorites.map((entry) => (
-            <div key={entry.id}>
-              <Link to={`/movies/${entry.movie.tmdb_id}`}>
+            <article className="favorites-card" key={entry.id}>
+              <Link
+                className="favorites-card__link"
+                to={`/movies/${entry.movie.tmdb_id}`}
+              >
                 <img
+                  className="favorites-card__image"
                   src={
                     entry.movie.poster_path
                       ? imageURL(entry.movie.poster_path)
                       : fallback
                   }
-                  alt={entry.movie.title}
-                  style={{ width: "100%", borderRadius: 8 }}
+                  alt={`${entry.movie.title} poster`}
+                  loading="lazy"
                 />
-                <Text fw={500} mt="xs">
+                <Text className="favorites-card__title" fw={500}>
                   {entry.movie.title}
                 </Text>
               </Link>
 
               <Button
+                className="favorites-card__button"
                 color="red"
                 variant="light"
-                mt="xs"
+                fullWidth
                 onClick={() => void handleRemove(entry.id)}
               >
                 Remove favorite
               </Button>
-            </div>
+            </article>
           ))}
         </SimpleGrid>
       )}
-    </div>
+    </main>
   );
 };
 

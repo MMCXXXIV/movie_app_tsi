@@ -240,11 +240,11 @@ const MovieDetailsPage = () => {
           />
 
           <Stack gap="md" className="movie-details__information">
-            <Group justify="space-between">
+            <Group justify="space-between" align="flex-start" wrap="wrap">
               <Title>{movie.title}</Title>
 
               {user && (
-                <Group>
+                <Group gap="xs" wrap="wrap">
                   <Button
                     onClick={() => void handleAddToWatchlist()}
                     loading={watchlistLoading}
